@@ -12,6 +12,6 @@
     "genetic-js-no-ww": "^0.2.1"
   },
   "devDependencies": {
-    "tape": "^4.11.0"
+    "tape": "^5.10.3"
   }
 }
