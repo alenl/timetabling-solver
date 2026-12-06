@@ -10,10 +10,12 @@ module.exports = function (entity) {
   const timetable = table(...entity)
   const collisions = constraints.reduce((acc, constraint) =>
     acc.concat(findCollisions(timetable, constraint)), [])
-  const randomCollision = collisions.length > 0 ?
-    collisions[Math.floor(Math.random() * collisions.length)]
-      .split(',')[Math.floor(Math.random() * 2)] :
-    bookables[Math.floor(Math.random() * bookables.length)];
+  // a pair constraint reports "a,b", a function constraint may report one name,
+  // so pick among the names the collision actually has
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
+  const randomCollision = collisions.length > 0
+    ? pick(pick(collisions).split(','))
+    : pick(bookables)
   const i = result[1].findIndex((bookable) => bookable === randomCollision)
   let j = Math.floor(Math.random() * (result[1].length - 1))
   if (j >= i) j++
